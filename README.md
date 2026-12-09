@@ -5,7 +5,7 @@
 
 O GastroDesconto é um sistema desenvolvido para facilitar o acesso a restaurantes, cupons de desconto e avaliações de estabelecimentos gastronômicos.
 
-Este repositório corresponde à Etapa 6 do Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas do Senac.
+Este repositório corresponde à Etapa 6 e 7 do Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas do Senac.
 
 O projeto foi desenvolvido a partir da refatoração do sistema desktop das etapas anteriores, com foco na qualidade do código, na organização das responsabilidades e na aplicação dos princípios SOLID.
 
@@ -182,13 +182,94 @@ Observação: os testes de cadastro inserem registros fictícios no banco de dad
 
 ## Status do projeto
 
-Refatoração e testes da Etapa 6 concluídos.
-
-A estrutura desenvolvida permite a reutilização das regras de negócio em uma futura implementação web.
+Refatoração da Etapa 6 e implementação dos testes unitários da Etapa 7 concluídas, com 100% de aprovação dos 13 testes JUnit.
 
 ## Projeto original
 
 https://github.com/AllebrantJulia/GastroDesconto
+
+## Projeto Integrador - Etapa 7
+
+### Testes unitários com JUnit
+
+Nesta etapa, foram implementados testes unitários para
+verificar as regras de negócio do sistema GastroDesconto,
+aproveitando a arquitetura desenvolvida na Etapa 6.
+
+### Tecnologias utilizadas
+
+- Java 25
+- Apache NetBeans
+- Apache Maven
+- JUnit Jupiter 5.13.4
+- Maven Surefire 3.5.4
+
+### Estrutura dos testes
+
+Os testes foram organizados no diretório `src/test/java`,
+separadamente do código-fonte principal.
+
+| Classe de teste | Quantidade de testes |
+|---|---:|
+| ValidadorTest | 6 |
+| CupomServiceTest | 7 |
+| Total | 13 |
+
+### Cenários testados
+
+#### ValidadorTest
+
+- Campo preenchido corretamente.
+- Campo vazio.
+- Campo nulo.
+- Campo contendo apenas espaços.
+- Campo acima do tamanho permitido.
+- Campo com tamanho máximo permitido.
+
+#### CupomServiceTest
+
+- Cupom com validade futura.
+- Cupom com validade no dia atual.
+- Cupom vencido.
+- Cupom com data inexistente.
+- Cupom com formato de data incorreto.
+- Cupom com validade nula.
+- Cupom nulo.
+
+### Execução dos testes
+
+No Apache NetBeans, clique com o botão direito sobre
+o projeto e selecione a opção **Test**.
+
+Também é possível executar os testes pelo terminal,
+na pasta do projeto, utilizando o comando:
+
+```bash
+mvn test
+```
+
+Os testes unitários não necessitam de conexão com
+o banco de dados MySQL.
+
+### Resultados obtidos
+
+- Testes executados: 13
+- Testes aprovados: 13
+- Falhas: 0
+- Erros: 0
+- Testes ignorados: 0
+- Taxa de aprovação: 100%
+- Resultado da compilação: BUILD SUCCESS
+
+### Conclusão da Etapa 7
+
+A implementação dos testes unitários permitiu verificar
+o comportamento das regras de negócio relacionadas à
+validação de campos e à validade dos cupons.
+
+A separação de responsabilidades realizada na Etapa 6
+facilitou a implementação dos testes, sem a necessidade
+de acesso ao banco de dados ou à interface gráfica.
 
 ## Autoria
 
@@ -196,7 +277,7 @@ https://github.com/AllebrantJulia/GastroDesconto
 
 - Instituição: Senac
 - Curso: Técnico em Desenvolvimento de Sistemas
-- Atividade: Projeto Integrador - Etapa 6
+- Atividade: Projeto Integrador - Etapa 7
 - Ano: 2026
 
 Projeto desenvolvido para fins acadêmicos.

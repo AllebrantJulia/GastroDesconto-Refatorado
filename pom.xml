@@ -14,6 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
         <exec.mainClass>br.com.gastrodesconto.app.GastroDescontoRefatorado</exec.mainClass>
+        <junit.version>5.13.4</junit.version>
     </properties>
 
     <dependencies>
@@ -24,7 +25,7 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>9.5.0</version>
         </dependency>
-        
+
         <!-- Biblioteca para hash seguro de senhas -->
         <dependency>
             <groupId>org.mindrot</groupId>
@@ -32,6 +33,34 @@
             <version>0.4</version>
         </dependency>
 
+        <!-- JUnit 5 para testes unitários - Etapa 7 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Compilação do projeto com Java 25 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+
+            <!-- Execução dos testes unitários JUnit -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+            </plugin>
+
+        </plugins>
+    </build>
 
 </project>
