@@ -1,0 +1,16 @@
+# Arquivos gerados pelo Maven
+target/
+*.class
+
+# Configuracoes locais do NetBeans
+nbproject/private/
+nbactions.xml
+
+# Credenciais e configuracoes locais
+.env
+.env.*
+*.log
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
